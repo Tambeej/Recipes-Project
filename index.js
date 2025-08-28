@@ -1,6 +1,7 @@
 const express = require("express");
 require("dotenv").config();
 const cors = require("cors");
+const morgan = require("morgan");
 const app = express();
 const PORT = process.env.PORT ? process.env.PORT : 3000;
 const recipesRouter = require("./routes/recipeRouter.js");
@@ -12,6 +13,14 @@ app.use(cors()); // adds CORS headers to every response
 app.use(logger);
 app.use(express.json()); // parsing JSON to body
 app.use(express.static("public")); // opens access to public folder
+
+// Custom token for timestamp
+morgan.token("date", () => new Date().toISOString());
+
+// Format: [timestamp] METHOD URL STATUS - response-time ms
+app.use(
+  morgan('[:date] ":method :url" :status - :response-time ms')
+);
 
 // Routes
 app.use("/recipes", recipesRouter);

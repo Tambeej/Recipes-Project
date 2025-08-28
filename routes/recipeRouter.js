@@ -8,7 +8,7 @@ const {
   getRecipeBySearch,
   deleteRecipe,
   getstatistics
-} = require("../controllers/recipesController");
+} = require("../controllers/recipeController");
 const { recipeValidation } = require("../middlewares/recipeValidation");
 
 const router = express.Router();
