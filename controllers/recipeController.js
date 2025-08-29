@@ -40,7 +40,9 @@ async function getRecipeBySearch(req, res) {
 
 async function addRecipe(req, res) {
   const newRecipe = await recipeModel.addRecipe(req.body);
-  res.status(201).json(newRecipe);
+  newRecipe?
+  res.status(201).json(newRecipe)
+  : res.status(404).json({ error: "couldmt add recipe" });
 }
 
 async function deleteRecipe(req, res) {
@@ -54,7 +56,7 @@ async function getstatistics(req, res) {
   const statistics = await recipeModel.getstatistics();
   statistics
     ? res.status(204).json({ text: "successful statistics" })
-    : res.status(404).json({ error: "failed getting statustucs" });
+    : res.status(404).json({ error: "failed getting statistics" });
 }
 
 module.exports = {

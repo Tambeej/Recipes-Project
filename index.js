@@ -23,7 +23,7 @@ app.use(
 );
 
 // Routes
-app.use("/recipes", recipesRouter);
+app.use("/api", recipesRouter);
 
 // Running the server
 app.listen(PORT, () => {
