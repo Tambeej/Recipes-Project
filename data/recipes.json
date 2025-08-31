@@ -1,1 +1,33 @@
-[{"title":"Classic Spaghetti Bolognese","description":"A rich and hearty Italian pasta dish with a flavorful meat sauce.","ingredients":["200g spaghetti","2 tbsp olive oil","1 onion, chopped","2 garlic cloves, minced","400g ground beef","400g canned tomatoes","2 tbsp tomato paste","1 tsp dried oregano","1 tsp dried basil","Salt and pepper to taste"],"instructions":["Cook the spaghetti according to package instructions.","Heat olive oil in a pan and sauté onion and garlic until fragrant.","Add ground beef and cook until browned.","Stir in canned tomatoes, tomato paste, oregano, basil, salt, and pepper.","Simmer the sauce for 20 minutes.","Serve the sauce over the cooked spaghetti."],"cookingTime":30,"servings":4,"difficulty":"easy","rating":4.5,"createdAt":"2025-08-26T13:00:00Z","id":"3ceifIk","date":"2025-08-28T16:19:50.842Z"},{"title":"Classic Spaghetti Bolognese","description":"A rich and hearty Italian pasta dish with a flavorful meat sauce.","ingredients":["200g spaghetti","2 tbsp olive oil","1 onion, chopped","2 garlic cloves, minced","400g ground beef","400g canned tomatoes","2 tbsp tomato paste","1 tsp dried oregano","1 tsp dried basil","Salt and pepper to taste"],"instructions":["Cook the spaghetti according to package instructions.","Heat olive oil in a pan and sauté onion and garlic until fragrant.","Add ground beef and cook until browned.","Stir in canned tomatoes, tomato paste, oregano, basil, salt, and pepper.","Simmer the sauce for 20 minutes.","Serve the sauce over the cooked spaghetti."],"cookingTime":30,"servings":4,"difficulty":"easy","rating":4.5,"createdAt":"2025-08-26T13:00:00Z","id":"dhNlTxw","date":"2025-08-28T16:22:04.907Z"},{"title":"Classic Spaghetti Bolognese","description":"A rich and hearty Italian pasta dish with a flavorful meat sauce.","ingredients":["200g spaghetti","2 tbsp olive oil","1 onion, chopped","2 garlic cloves, minced","400g ground beef","400g canned tomatoes","2 tbsp tomato paste","1 tsp dried oregano","1 tsp dried basil","Salt and pepper to taste"],"instructions":["Cook the spaghetti according to package instructions.","Heat olive oil in a pan and sauté onion and garlic until fragrant.","Add ground beef and cook until browned.","Stir in canned tomatoes, tomato paste, oregano, basil, salt, and pepper.","Simmer the sauce for 20 minutes.","Serve the sauce over the cooked spaghetti."],"cookingTime":30,"servings":4,"difficulty":"easy","rating":4.5,"createdAt":"2025-08-26T13:00:00Z","id":"9wvVmhm","date":"2025-08-29T11:19:26.126Z"}]
+[
+  {
+    "title": "Classic Spaghetti Bolognese",
+    "description": "A rich and hearty Italian pasta dish with a flavorful meat sauce.",
+    "ingredients": [
+      "200g spaghetti",
+      "2 tbsp olive oil",
+      "1 onion, chopped",
+      "2 garlic cloves, minced",
+      "400g ground beef",
+      "400g canned tomatoes",
+      "2 tbsp tomato paste",
+      "1 tsp dried oregano",
+      "1 tsp dried basil",
+      "Salt and pepper to taste"
+    ],
+    "instructions": [
+      "Cook the spaghetti according to package instructions.",
+      "Heat olive oil in a pan and sauté onion and garlic until fragrant.",
+      "Add ground beef and cook until browned.",
+      "Stir in canned tomatoes, tomato paste, oregano, basil, salt, and pepper.",
+      "Simmer the sauce for 20 minutes.",
+      "Serve the sauce over the cooked spaghetti."
+    ],
+    "cookingTime": 30,
+    "servings": 4,
+    "difficulty": "easy",
+    "rating": 4.5,
+    "createdAt": "2025-08-26T13:00:00Z",
+    "id": "3ceifIk",
+    "date": "2025-08-28T16:19:50.842Z"
+  }
+]

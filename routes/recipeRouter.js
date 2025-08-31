@@ -11,7 +11,6 @@ const {
   updateRecipe,
 } = require("../controllers/recipeController");
 const { recipeValidation } = require("../middlewares/recipeValidation");
-const { updateRecipe } = require("../models/recipeModel");
 
 const router = express.Router();
 

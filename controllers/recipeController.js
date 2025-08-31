@@ -46,10 +46,19 @@ async function addRecipe(req, res) {
 }
 
 async function deleteRecipe(req, res) {
-  const recipe = await recipeModel.deleteRecipe(req.params.id);
-  recipe
-    ? res.status(204).json({ text: "successful deletion" })
-    : res.status(404).json({ error: "Unknown recipe id" });
+  const deleted = await recipeModel.deleteRecipe(req.params.id);
+
+  if (!deleted) {
+    return res.status(404).json({
+      success: false,
+      message: "Recipe not found",
+    });
+  }
+
+  res.json({
+    success: true,
+    message: "Recipe deleted successfully",
+  });
 }
 
 async function getstatistics(req, res) {
@@ -61,7 +70,7 @@ async function getstatistics(req, res) {
 
 async function updateRecipe(req, res, next) {
   try {
-    const updated = await updateRecipe(req.params.id, req.body);
+    const updated = await recipeModel.updateRecipe(req.params.id, req.body);
     if (!updated) {
       return res
         .status(404)

@@ -1,4 +1,3 @@
-const { createDiffieHellmanGroup } = require("crypto");
 const fs = require("fs");
 const { nanoid } = require("nanoid");
 
@@ -36,11 +35,19 @@ async function getstatistics() {
 
 async function deleteRecipe(id) {
   const recipes = await getRecipes();
-  const updatedRecipes = recipes.filter((recipe) => recipe.id !== id);
-  await saveRecipes(updatedRecipes);
-  return updatedRecipes;
-}
+  const exists = recipes.some((recipe) => recipe.id === id);
+  if (!exists) {
+    return null;
+  }
 
+  const updatedRecipes = recipes.filter((recipe) => recipe.id !== id);
+  await fs.promises.writeFile(
+    "./data/recipes.json",
+    JSON.stringify(updatedRecipes, null, 2)
+  );
+
+  return true;
+}
 async function getRecipeByDifficulty(difficulty) {
   const recipes = await getRecipes();
   const filteredRecipes = recipes.filter(
