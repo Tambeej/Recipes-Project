@@ -1,3 +1,4 @@
+const { createDiffieHellmanGroup } = require("crypto");
 const fs = require("fs");
 const { nanoid } = require("nanoid");
 
@@ -5,7 +6,7 @@ async function getRecipes() {
   const data = await fs.promises.readFile("./data/recipes.json");
   return JSON.parse(data);
 }
- 
+
 async function getRecipeById(id) {
   const recipes = await getRecipes();
   const recipe = recipes.find((recipe) => recipe.id === id);
@@ -58,13 +59,15 @@ async function getRecipeByMaxCookingTime(maxCookingTime) {
 
 async function getRecipeBySearch(searchText) {
   const recipes = await getRecipes();
+  console.log(searchText);
   const filteredRecipesTitle = recipes.filter((recipe) =>
     recipe.title.includes(searchText)
   );
-  const filteredRecipesTdesc = recipes.filter((recipe) =>
+  console.log(filteredRecipesTitle);
+  const filteredRecipesDesc = recipes.filter((recipe) =>
     recipe.description.includes(searchText)
   );
-  filteredRecipesTitle.push(...filteredRecipesTdesc);
+  filteredRecipesTitle.push(...filteredRecipesDesc);
   return filteredRecipesTitle;
 }
 
@@ -77,6 +80,30 @@ async function addRecipe(newRecipe) {
   return newRecipe;
 }
 
+async function updateRecipe(id, updatedData) {
+  const recipes = await getRecipes();
+  const index = recipes.findIndex((recipe) => recipe.id === id);
+
+  if (index === -1) {
+    return null;
+  }
+
+  recipes[index] = {
+    ...recipes[index],
+    ...updatedData,
+    id: recipes[index].id,
+    date: recipes[index].date,
+    updatedAt: new Date(),
+  };
+
+  await fs.promises.writeFile(
+    "./data/recipes.json",
+    JSON.stringify(recipes, null, 2)
+  );
+
+  return recipes[index];
+}
+
 module.exports = {
   getRecipes,
   getRecipeById,
@@ -86,4 +113,5 @@ module.exports = {
   getRecipeBySearch,
   deleteRecipe,
   getstatistics,
+  updateRecipe,
 };

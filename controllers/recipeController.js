@@ -14,7 +14,7 @@ async function getRecipeById(req, res) {
 }
 
 async function getRecipeByDifficulty(req, res) {
-  const recipe = await recipeModel.getRecipeById(req.params.difficulty);
+  const recipe = await recipeModel.getRecipeByDifficulty(req.params.difficulty);
   recipe
     ? res.status(200).json(recipe)
     : res.status(404).json({ error: "no recipe in that difficulty" });
@@ -32,7 +32,7 @@ async function getRecipeByMaxCookingTime(req, res) {
 }
 
 async function getRecipeBySearch(req, res) {
-  const recipe = await recipeModel.getRecipeBySearch(req.params.search);
+  const recipe = await recipeModel.getRecipeBySearch(req.params.query);
   recipe
     ? res.status(200).json(recipe)
     : res.status(404).json({ error: "No recipe with that search word" });
@@ -40,9 +40,9 @@ async function getRecipeBySearch(req, res) {
 
 async function addRecipe(req, res) {
   const newRecipe = await recipeModel.addRecipe(req.body);
-  newRecipe?
-  res.status(201).json(newRecipe)
-  : res.status(404).json({ error: "couldmt add recipe" });
+  newRecipe
+    ? res.status(201).json(newRecipe)
+    : res.status(404).json({ error: "couldmt add recipe" });
 }
 
 async function deleteRecipe(req, res) {
@@ -59,6 +59,20 @@ async function getstatistics(req, res) {
     : res.status(404).json({ error: "failed getting statistics" });
 }
 
+async function updateRecipe(req, res, next) {
+  try {
+    const updated = await updateRecipe(req.params.id, req.body);
+    if (!updated) {
+      return res
+        .status(404)
+        .json({ error: true, message: "Recipe not found", statusCode: 404 });
+    }
+    res.json(updated);
+  } catch (err) {
+    next(err);
+  }
+}
+
 module.exports = {
   getRecipes,
   getRecipeById,
@@ -68,4 +82,5 @@ module.exports = {
   getRecipeByDifficulty,
   deleteRecipe,
   getstatistics,
+  updateRecipe,
 };
